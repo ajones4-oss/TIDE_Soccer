@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>A/B Soccer</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ==========================================
+         CONFIGURATION SECTION (EDIT TOPIC DATA HERE)
+         ========================================== -->
+    <script>
+        const TIDE_CONFIG = {
+            // GLOBAL
+            APP_TITLE: "TIDE: Soccer",
+            
+            // STANDARD MODE DATA
+            STANDARD: {
+                SOURCE: {
+                    TITLE: "Soccer’s Greatest Icons: Changing the Game",
+                    TEXT: [
+                        "Soccer is a team sport, but certain players have changed the game forever.", "These athletes did more than win trophies; they changed the culture of their countries and the way the sport is played today.<br><br>",
+                        "In the 20th century, Pelé and Diego Maradona were symbols of hope.", "Pelé helped Brazil become famous worldwide by winning three World Cups.", "He showed that soccer could be a beautiful game played with rhythm.", "In Argentina, Maradona became a hero during a time of economic struggle.", "He proved that one player’s hard work could lift the spirit of an entire nation.", "For these players, soccer was about national pride.<br><br>",
+                        "In the modern era, Lionel Messi and Cristiano Ronaldo set a new standard for success.", "Their styles were very different.", "Messi showed that technical <b>precision</b> is more important than being tall or strong.", "He used his low center of gravity to keep the ball away from much larger defenders.", "Ronaldo proved that intense <b>discipline</b> could help an athlete stay at the top for twenty years.", "He followed a strict diet and a scientific training plan to keep his body at peak performance.<br><br>",
+                        "Today, new stars like Kylian Mbappé and Erling Haaland are changing the game again.", "They are <b>specialists</b> who use specific physical gifts to win.", "Mbappé uses incredible burst speed to run past defenders before they can react.", "This allows him to score goals during fast breaks that other players cannot make.", "Haaland uses his massive size and power to dominate the penalty area.", "He is known for clinical <b>efficiency</b>, meaning he scores goals with very few touches of the ball.<br><br>", 
+                        "The era of Pelé and Maradona focused on how a player could represent a country’s identity.", "In contrast, the era of Messi and Ronaldo focused on individual perfection through science and training.", "Now, the newest era of Mbappé and Haaland shows that the game has become a battle of physical power and specialized skills.", "These different eras prove that as the world changes, the way we play the game changes too.",
+                    ],
+                    VOCABULARY: [
+                        { word: "precision", definition: "being exact and accurate", image: "https://www.michelli.com/wp-content/uploads/2024/01/High-accuracy-low-precision.png" },
+                        { word: "discipline", definition: "self-control; ability to keep working at something difficult", image: "https://assets.clevelandclinic.org/transform/26568096-7fcc-4713-898d-ca1ed6c84895/exerciseHowOften-944015592-770x533-1_jpg" },
+                        { word: "specialist", definition: "person who is highly skilled or has detailed knowledge about a specific subject", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy5qv6ZLYcleMgpRkWw-eMrs6rZpriliNlow&s" },
+                        { word: "efficiency", definition: "Working without wasting time or energy", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR893oXQD0L6vInuDGjppI9YkLvsLd9gmZMA&s" },
+                    ]
+                },
+                DRAFT: {
+                    SECTIONS: {
+                        T: { TITLE: "T: Topic Sentence", MODE: "drag", TEXT: "Some players have evolved the game of soccer [[globally]] as a result of their national pride and physical skills. One of these players is [[]]." },
+                        I1: { TITLE: "I: Information (Quote)", MODE: "write", PREFIX: "According to the text,", PLACEHOLDER: "What did he do?" },
+                        D1: { TITLE: "D: Details", MODE: "write", PREFIX: "This is important because", PLACEHOLDER: "Explain how it changed soccer." },
+                        I2: { TITLE: "I: Information", MODE: "hybrid", TEXT: "In the text it says, \"they changed the [[culture]] of their countries and the way the sport is played today." },
+                        D2: { TITLE: "D: More Details", MODE: "write", PREFIX: "This shows that,", PLACEHOLDER: "Explain" },
+                        E: { TITLE: "E: Ending Sentence", MODE: "drag", TEXT: "Overall, many soccer players have had a lasting [[impact]] on culture, but [[]] has significantly shaped the game." }
+                    }
+                }
+            },
+
+            // SIMPLIFIED MODE DATA (FOR ESL STUDENTS)
+            SIMPLIFIED: {
+                SOURCE: {
+                    TITLE: "Famous Soccer Players: How They Changed the Game",
+                    TEXT: [
+                        "Soccer is a team sport. However, some players are so good that they change the game forever.", "They win trophies, but they also change how people think about soccer.<br><br>",
+                        "Long ago, Pelé and Maradona were the best.", "Pelé helped Brazil win three World Cups.", "He played with a beautiful rhythm.", "In Argentina, Maradona was a hero.", "He worked hard to make his country happy.", "For them, soccer was about love for their country.<br><br>",
+                        "Later, Lionel Messi and Cristiano Ronaldo became the new stars.", "They had different styles.", "Messi showed that being <b>precise</b> (accurate) is better than being big or strong.", "He kept the ball away from big defenders easily.", "Ronaldo showed that <b>discipline</b> (hard work) helps you stay at the top.", "He ate healthy food and trained every day to keep his body strong.<br><br>",
+                        "Today, Mbappé and Haaland are the new stars.", "They are <b>specialists</b> because they have one very special skill.", "Mbappé is very fast. He runs past defenders easily.", "Haaland is very big and strong.", "He is <b>efficient</b> because he scores many goals with only a few touches.<br><br>",
+                        "In the past, players played for their country.", "Then, players used science to be perfect.", "Now, players use great power and special skills.", "Soccer changes as the world changes."
+                    ],
+                    VOCABULARY: [
+                        { word: "precise", definition: "very accurate; exact", image: "https://www.michelli.com/wp-content/uploads/2024/01/High-accuracy-low-precision.png" },
+                        { word: "discipline", definition: "working hard every day", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTqGLokRzOcI0L0K8lCpn6sWyHiTQ912C4w&s" },
+                        { word: "specialist", definition: "someone with one special skill", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy5qv6ZLYcleMgpRkWw-eMrs6rZpriliNlow&s" },
+                        { word: "efficient", definition: "doing a good job quickly", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTR893oXQD0L6vInuDGjppI9YkLvsLd9gmZMA&s" },
+                    ]
+                },
+                DRAFT: {
+                    SECTIONS: {
+                        T: { TITLE: "T: Topic Sentence", MODE: "drag", TEXT: "Some players changed soccer [[around the world]] because of their [[skills]]. One player is [[]]." },
+                        I1: { TITLE: "I: Information (Quote)", MODE: "write", PREFIX: "The text says,", PLACEHOLDER: "What did the player do?" },
+                        D1: { TITLE: "D: Details", MODE: "write", PREFIX: "This is important because", PLACEHOLDER: "How did this change soccer?" },
+                        E: { TITLE: "E: Ending Sentence", MODE: "drag", TEXT: "In conclusion, soccer players like [[]] have a big [[effect]] on the game." }
+                    }
+                }
+            },
+
+            // SHARED / NON-TOGGLED DATA
+            SHARED: {
+                IMAGES: {
+                    IMAGE_1: { URL: "https://cdn.prod.website-files.com/600faaecb03ce57f6fa98050/64f76d2d2b2363aa83e8da4f_Growth_Alex.webp" },
+                    IMAGE_2: { TITLE: "Pelé", URL: "https://i0.wp.com/www.opindia.com/wp-content/uploads/2022/12/61527609_605.jpg?resize=696%2C391&ssl=1", CAPTION: "Pelé with 3 World Cups" },
+                    IMAGE_3: { TITLE: "Messi", URL: "https://ca-times.brightspotcdn.com/dims4/default/e17ff54/2147483647/strip/true/crop/4522x3016+0+0/resize/1200x800!/quality/75/?url=https%3A%2F%2Fcalifornia-times-brightspot.s3.amazonaws.com%2F45%2F2e%2Fd7e364fe42a6889aeb460dba2efe%2Fwcup-argentina-france-soccer-39095.jpg", CAPTION: "Messi and Argentina defeat France for World Cup." }
+                },
+                PROMPT: {
+                    TEXT: "Choose one soccer player (or one era) from the passage. Write a well-structured paragraph to explain how they changed the sport of soccer.",
+                    COMPONENTS: [
+                        { word: "Write", type: "Do" },
+                        { word: "Explain", type: "Do" },
+                        { word: "one soccer player from the passage", type: "What" },
+                        { word: "a well-structured paragraph", type: "What" },
+                        { word: "Choose", type: "Do" },
+                        { word: "how they the changed the sport of soccer", type: "What" }
+                    ]
+                },
+                GIST: {
+                    COMPONENTS: [
+                       { word: "as a result of", id: "joiner" },
+                       { word: "have evolved the game of soccer", id: "what-1" },
+                       { word: "some players", id: "who-1" },
+                       { word: "globally", id: "where" },
+                       { word: "their", id: "who-2" },
+                       { word: "national pride and physical skills", id: "what-2" }
+                    ],
+                    TEMPLATE: "{who-1} {what-1} {where} {joiner} {who-2} {what-2}."
+                },
+                HIGHLIGHT: {
+                    PARAGRAPH_SENTENCES: [
+                        "Cristiano Ronaldo and Lionel Messi changed the sport in the modern era because these two athletes redefined the game through intense discipline and technical precision.", "According to the text, Messi proved, \"that technical precision is more important than being tall or strong.\"", "Specifically, he used a low center of gravity to keep the ball away from much larger defenders, showing that skill can overcome physical size.", "Furthermore, the passage states that Ronaldo followed a \"scientific training plan and a strict diet to maintain his body.\"", "This discipline allowed him to stay at the top of the sport for twenty years, forcing other players to improve their own fitness to keep up with him.","Ultimately, while earlier legends relied on national pride, Messi and Ronaldo changed the culture of soccer by making it a game of individual perfection and science."
+                    ]
+                }
+            }
+        };
+
+        let currentMode = 'STANDARD';
+    </script>
+
+    <title id="app-title-text"></title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .draggable { cursor: grab; user-select: none; transition: transform 0.2s, opacity 0.2s; }
+        .drop-target {
+            min-width: 100px; height: 1.5em; border-bottom: 2px dashed #9ca3af;
+            display: inline-flex; justify-content: flex-start; align-items: center;
+            padding: 0 4px; margin: 0 4px; font-weight: 500; color: #1f2937; position: relative;
+        }
+        .gist-drop-target-table, .prompt-drop-target-table {
+            border-bottom: none; border: 2px dashed #9ca3af; height: 4rem; width: 100%;
+            display: flex; justify-content: center; align-items: center; margin: 0; padding: 8px; border-radius: 6px;
+        }
+        .prompt-drop-target-table { border-color: #f97316; }
+        .drop-target.drag-over { border-bottom-color: #3b82f6; background-color: #eff6ff; }
+        .dropped-word {
+            display: inline-block; color: white; padding: 4px 10px; border-radius: 6px;
+            font-size: 0.9em; font-weight: 600; cursor: default;
+        }
+        
+        .token-input {
+            border: none; border-bottom: 2px solid #3b82f6; background: #f8fafc;
+            padding: 2px 8px; width: 120px; outline: none; transition: all 0.2s;
+            font-weight: 600; text-align: center; border-radius: 4px 4px 0 0;
+            color: #1e40af;
+        }
+        .token-input:focus { border-bottom-color: #1d4ed8; background: #eff6ff; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .token-input::placeholder { color: #94a3b8; font-weight: normal; font-size: 0.8rem; }
+        
+        .toolbar { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; justify-content: center; background: #e9ecef; padding: 10px; border-radius: 8px; }
+        .color-btn { border: 2px solid transparent; padding: 10px 20px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
+        .color-btn.active { border-color: #333; box-shadow: 0 0 8px rgba(0,0,0,0.3); transform: scale(1.05); }
+        .btn-green { background-color: #d4edda; color: #155724; }
+        .btn-yellow { background-color: #fff3cd; color: #856404; }
+        .btn-orange { background-color: #ffe5d0; color: #9c4a00; }
+        .btn-pink { background-color: #f8d7da; color: #721c24; }
+        .btn-eraser { background-color: #ffffff; border: 1px solid #ccc; color: #333; }
+        .sentence { cursor: pointer; padding: 3px 2px; border-radius: 4px; transition: background-color 0.2s; display: inline-block; }
+        .highlight-green { background-color: #d4edda; border-bottom: 2px solid #28a745; }
+        .highlight-yellow { background-color: #fff3cd; border-bottom: 2px solid #ffc107; }
+        .highlight-orange { background-color: #ffe5d0; border-bottom: 2px solid #fd7e14; }
+        .highlight-pink { background-color: #f8d7da; border-bottom: 2px solid #dc3545; }
+        
+        .tooltip-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .tooltip-visible { opacity: 1; visibility: visible; transition: 0.3s; }
+        
+        .arrow-indicator { position: absolute; right: -24px; top: 50%; transform: translateY(-50%); font-size: 24px; color: #94a3b8; font-weight: bold; z-index: 5; }
+        @media (max-width: 1024px) { .arrow-indicator { display: none; } }
+
+        .source-reference-box { font-size: 0.95rem; line-height: 1.5; border: 1px solid #cbd5e1; padding: 16px; background-color: #f8fafc; border-radius: 8px; color: #334155; margin-bottom: 12px; }
+        .prompt-reference-box { font-size: 1rem; line-height: 1.4; padding: 14px; background-color: #fffaf0; border: 1px solid #fed7aa; border-radius: 8px; color: #9a3412; font-weight: 500; }
+
+        /* Toggle Switch Styles */
+        .toggle-container { display: flex; align-items: center; gap: 10px; background: #f1f5f9; padding: 6px 12px; border-radius: 30px; border: 1px solid #e2e8f0; }
+        .switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #6366f1; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: #10b981; }
+        input:checked + .slider:before { transform: translateX(24px); }
+        .toggle-label { font-size: 0.85rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.05em; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans p-4 md:p-8">
+    <div class="max-w-6xl mx-auto bg-white shadow-xl rounded-xl p-6 md:p-10">
+        <header class="mb-8 border-b pb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h1 id="main-title" class="text-4xl font-extrabold text-gray-800 mb-2"></h1>
+                <p class="text-lg text-gray-600">Drag words, complete sections, and finalize your essay.</p>
+            </div>
+            <div class="toggle-container no-print">
+                <span class="toggle-label">A</span>
+                <label class="switch">
+                    <input type="checkbox" id="mode-toggle" onchange="toggleMode(this.checked)">
+                    <span class="slider"></span>
+                </label>
+                <span class="toggle-label">B</span>
+            </div>
+        </header>
+
+        <!-- Tab Navigation -->
+        <div class="mb-6 border-b border-gray-200 no-print">
+            <nav id="tab-nav" class="-mb-px flex flex-wrap gap-2" aria-label="Tabs">
+                <button id="tab-source-button" class="tab-button py-3 px-4 font-medium text-lg text-white rounded-t-lg bg-indigo-600" data-target="tab-source">Source</button>
+                <button id="tab-gist-button" class="tab-button py-3 px-4 font-medium text-lg text-gray-500 hover:text-gray-700" data-target="tab-gist">Gist</button>
+                <button id="tab-prompt-analysis-button" class="tab-button py-3 px-4 font-medium text-lg text-gray-500 hover:text-gray-700" data-target="tab-prompt-analysis">Pull Apart the Prompt</button>
+                <button id="tab-structure-button" class="tab-button py-3 px-4 font-medium text-lg text-gray-500 hover:text-gray-700" data-target="tab-structure">TIDE Structure</button>
+                <button id="tab-draft-button" class="tab-button py-3 px-4 font-medium text-lg text-gray-500 hover:text-gray-700" data-target="tab-draft">TIDE Draft</button>
+                <button id="tab-highlight-button" class="tab-button py-3 px-4 font-medium text-lg text-gray-500 hover:text-gray-700" data-target="tab-highlight">Highlight TIDE</button>
+            </nav>
+        </div>
+
+        <!-- Tab Contents -->
+        <div id="tab-source" class="tab-content">
+            <div class="mb-8 p-4 bg-yellow-50 border-l-4 border-yellow-400 rounded-lg shadow-inner">
+                <h2 id="source-title" class="text-2xl font-bold text-yellow-800 mb-3"></h2>
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <p class="text-gray-700 leading-relaxed lg:w-3/5" id="source-text-main"></p>
+                    <div class="lg:w-2/5 flex flex-col items-center justify-center">
+                        <img id="source-image-1" src="" class="rounded-lg shadow-md mb-2 w-full h-auto max-h-56 object-cover">
+                    </div>
+                </div>
+            </div>
+            <div class="p-6 bg-gray-100 rounded-xl shadow-md border border-gray-200">
+                <h2 class="text-2xl font-bold text-gray-700 mb-4 border-b pb-2">Topic Visual Data</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="p-4 bg-white rounded-lg shadow-lg flex flex-col items-center">
+                        <h3 id="source-image-2-title" class="text-xl font-semibold text-gray-800 mb-3 text-center"></h3>
+                        <img id="source-image-2" src="" class="rounded-lg shadow-md w-full h-auto max-h-56 object-contain">
+                        <p id="source-image-2-caption" class="text-sm mt-2 text-gray-600"></p>
+                    </div>
+                    <div class="p-4 bg-white rounded-lg shadow-lg flex flex-col items-center">
+                        <h3 id="source-image-3-title" class="text-xl font-semibold text-gray-800 mb-3 text-center"></h3>
+                        <img id="source-image-3" src="" class="rounded-lg shadow-md w-full h-auto max-h-56 object-contain">
+                        <p id="source-image-3-caption" class="text-sm mt-2 text-gray-600"></p>
+                    </div>
+                </div>
+            </div>
+            <div id="vocabulary-section" class="p-6 mt-8 bg-indigo-50 rounded-xl shadow-md border border-indigo-200">
+                <h2 class="text-2xl font-bold text-indigo-700 mb-4 border-b pb-2">Key Vocabulary Builder</h2>
+                <div id="vocabulary-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+            </div>
+        </div>
+
+        <div id="tab-gist" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b pb-2">Gist: Formulating the Main Idea</h2>
+            <div class="mb-4">
+                <h4 class="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">Source Reference</h4>
+                <div class="source-reference-box gist-ref-text"></div>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6 mb-8">
+                <div class="lg:col-span-1 p-4 bg-purple-50 rounded-lg shadow-md border border-purple-200 h-fit">
+                    <h3 class="text-xl font-semibold text-purple-700 mb-3">Gist Components</h3>
+                    <div id="gist-word-bank" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="lg:col-span-3 p-2 bg-white rounded-lg shadow-xl border-t-4 border-purple-500">
+                    <h3 class="text-2xl font-bold text-purple-700 mb-4 px-4">Gist Sentence Chart</h3>
+                    <div class="w-full border border-gray-300 rounded-lg overflow-hidden text-sm">
+                        <div class="grid grid-cols-6 font-bold text-white uppercase tracking-wider text-[10px] sm:text-xs">
+                           <div class="col-span-3 p-2"></div>
+                           <div class="col-span-3 p-2 bg-purple-800 text-center rounded-tl-lg">Why/What happened?</div>
+                        </div>
+                        <div class="grid grid-cols-6 font-bold text-white bg-purple-600">
+                            <div class="p-3 border-r border-purple-700 text-center">Who?</div>
+                            <div class="p-3 border-r border-purple-700 text-center">Did what?</div>
+                            <div class="p-3 border-r border-purple-700 text-center">When/Where?</div>
+                            <div class="p-3 border-r border-purple-700 text-center">Joiner</div>
+                            <div class="p-3 border-r border-purple-700 text-center">Who?</div>
+                            <div class="p-3 text-center">Did what?</div>
+                        </div>
+                        <div class="grid grid-cols-6 items-center bg-white p-2 gap-2">
+                            <div class="flex justify-center"><span id="gist-drop-who-1" class="drop-target gist-drop-target-table"></span></div>
+                            <div class="flex justify-center"><span id="gist-drop-what-1" class="drop-target gist-drop-target-table"></span></div>
+                            <div class="flex justify-center"><span id="gist-drop-where" class="drop-target gist-drop-target-table"></span></div>
+                            <div class="flex justify-center"><span id="gist-drop-joiner" class="drop-target gist-drop-target-table"></span></div>
+                            <div class="flex justify-center"><span id="gist-drop-who-2" class="drop-target gist-drop-target-table"></span></div>
+                            <div class="flex justify-center"><span id="gist-drop-what-2" class="drop-target gist-drop-target-table"></span></div>
+                        </div>
+                    </div>
+                    <div class="mt-8 pt-4 border-t border-gray-200 px-4">
+                        <h3 class="text-xl font-semibold text-gray-700 mb-2">Final Gist Sentence:</h3>
+                        <p id="gist-result" class="text-lg text-gray-900 bg-gray-50 p-3 rounded-md border border-gray-200 font-medium min-h-[3rem]">Drag all components into the chart.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-prompt-analysis" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-2">Pull Apart the Prompt</h2>
+            <div class="mb-8 p-4 bg-orange-50 border-l-4 border-orange-500 rounded-lg shadow-inner">
+                <h3 class="text-xl font-bold text-orange-800 mb-3">Assignment Prompt:</h3>
+                <p id="assignment-prompt-text" class="text-xl font-semibold text-gray-800 leading-relaxed"></p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <div class="lg:col-span-1 p-4 bg-orange-500 rounded-lg shadow-md text-white h-fit">
+                    <h3 class="text-xl font-semibold mb-3">Prompt Components</h3>
+                    <div id="prompt-word-bank" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="lg:col-span-3 p-2 bg-white rounded-lg shadow-xl border-t-4 border-orange-500">
+                    <h3 class="text-2xl font-bold text-orange-700 mb-4 px-4">T-Chart Analysis</h3>
+                    <div class="grid grid-cols-2 w-full border border-gray-300 rounded-lg overflow-hidden">
+                        <div class="font-bold text-white bg-orange-600 p-3 border-r border-orange-700 text-center">Do (Action)</div>
+                        <div class="font-bold text-white bg-orange-600 p-3 text-center">What (Content)</div>
+                        <div id="prompt-do-targets" class="p-2 border-r border-gray-300 space-y-2 bg-orange-100 min-h-[12rem]">
+                            <span id="prompt-drop-do-1" data-type="Do" class="drop-target prompt-drop-target-table"></span>
+                            <span id="prompt-drop-do-2" data-type="Do" class="drop-target prompt-drop-target-table"></span>
+                            <span id="prompt-drop-do-3" data-type="Do" class="drop-target prompt-drop-target-table"></span>
+                        </div>
+                        <div id="prompt-what-targets" class="p-2 space-y-2 bg-orange-50 min-h-[12rem]">
+                            <span id="prompt-drop-what-1" data-type="What" class="drop-target prompt-drop-target-table"></span>
+                            <span id="prompt-drop-what-2" data-type="What" class="drop-target prompt-drop-target-table"></span>
+                            <span id="prompt-drop-what-3" data-type="What" class="drop-target prompt-drop-target-table"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-structure" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-6 border-b pb-2">The T.I.D.E. Essay Structure</h2>
+            <p class="text-lg text-gray-600 mb-8">Hover over each step to view sentence starter ideas for your draft.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
+                <div onmouseover="showStarters('starters-t')" onmouseout="hideStarters('starters-t')" class="relative p-5 bg-green-100 rounded-xl shadow-md border-t-4 border-green-500 flex flex-col items-center text-center cursor-pointer hover:shadow-lg transition duration-200">
+                    <div class="arrow-indicator">➡</div>
+                    <div class="text-6xl mb-3">💡</div>
+                    <h3 class="text-2xl font-bold text-green-800 mb-2">T: Topic</h3>
+                    <p class="text-sm text-gray-700">Gist - Main Idea - Answer the Question</p>
+                    <div id="starters-t" class="absolute tooltip-hidden w-[150%] max-w-xs z-10 p-4 mt-2 top-full left-1/2 -translate-x-1/2 bg-gray-800 text-white text-left text-sm rounded-lg shadow-xl">
+                        <p class="font-bold text-yellow-400 mb-1">T Starters:</p>
+                        <ul class="list-disc pl-4"><li>In this essay I will...</li><li>The text portrays...</li></ul>
+                    </div>
+                </div>
+                <div onmouseover="showStarters('starters-i')" onmouseout="hideStarters('starters-i')" class="relative p-5 bg-yellow-100 rounded-xl shadow-md border-t-4 border-yellow-500 flex flex-col items-center text-center cursor-pointer hover:shadow-lg transition duration-200">
+                    <div class="arrow-indicator">➡</div>
+                    <div class="text-6xl mb-3">📖</div>
+                    <h3 class="text-2xl font-bold text-yellow-800 mb-2">I: Information</h3>
+                    <p class="text-sm text-gray-700">Support your topic with evidence from the text.</p>
+                    <div id="starters-i" class="absolute tooltip-hidden w-[150%] max-w-xs z-10 p-4 mt-2 top-full left-1/2 -translate-x-1/2 bg-gray-800 text-white text-left text-sm rounded-lg shadow-xl">
+                        <p class="font-bold text-yellow-400 mb-1">I Starters:</p>
+                        <ul class="list-disc pl-4"><li>According to the text...</li><li>The author states...</li></ul>
+                    </div>
+                </div>
+                <div onmouseover="showStarters('starters-d')" onmouseout="hideStarters('starters-d')" class="relative p-5 bg-orange-100 rounded-xl shadow-md border-t-4 border-orange-500 flex flex-col items-center text-center cursor-pointer hover:shadow-lg transition duration-200">
+                    <div class="arrow-indicator">➡</div>
+                    <div class="text-6xl mb-3">🧠</div>
+                    <h3 class="text-2xl font-bold text-orange-800 mb-2">D: Details</h3>
+                    <p class="text-sm text-gray-700">Say more about in your own words.</p>
+                    <div id="starters-d" class="absolute tooltip-hidden w-[150%] max-w-xs z-10 p-4 mt-2 top-full left-1/2 -translate-x-1/2 bg-gray-800 text-white text-left text-sm rounded-lg shadow-xl">
+                        <p class="font-bold text-yellow-400 mb-1">D Starters:</p>
+                        <ul class="list-disc pl-4"><li>This shows that...</li><li>This is important because...</li></ul>
+                    </div>
+                </div>
+                <div onmouseover="showStarters('starters-e')" onmouseout="hideStarters('starters-e')" class="relative p-5 bg-pink-100 rounded-xl shadow-md border-t-4 border-pink-500 flex flex-col items-center text-center cursor-pointer hover:shadow-lg transition duration-200">
+                    <div class="text-6xl mb-3">🔄💡</div>
+                    <h3 class="text-2xl font-bold text-pink-800 mb-2">E: Ending</h3>
+                    <p class="text-sm text-gray-700">Restate the Topic sentence using different words.</p>
+                    <div id="starters-e" class="absolute tooltip-hidden w-[150%] max-w-xs z-10 p-4 mt-2 top-full left-1/2 -translate-x-1/2 bg-gray-800 text-white text-left text-sm rounded-lg shadow-xl">
+                        <p class="font-bold text-yellow-400 mb-1">E Starters:</p>
+                        <ul class="list-disc pl-4"><li>In conclusion...</li><li>Overall...</li></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-draft" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-green-700 mb-4 border-b pb-2">TIDE Step-by-Step Draft</h2>
+            <div class="mb-8 space-y-4">
+                <div class="w-full">
+                    <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-1 ml-1">📖 Source Text Reference</h4>
+                    <div class="source-reference-box draft-ref-text w-full"></div>
+                </div>
+                <div class="w-full">
+                    <h4 class="text-xs font-bold text-orange-600 uppercase tracking-widest mb-1 ml-1">📝 Assignment Prompt</h4>
+                    <div class="prompt-reference-box draft-prompt-ref w-full"></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-1">
+                    <div class="p-6 bg-blue-50 border border-blue-200 rounded-lg shadow-md sticky top-8">
+                        <h2 class="text-2xl font-bold text-blue-700 mb-4">Word Bank</h2>
+                        <div id="draft-word-bank" class="flex flex-wrap gap-3"></div>
+                    </div>
+                </div>
+                <div class="md:col-span-2 space-y-6" id="draft-writing-area"></div>
+            </div>
+            <div class="mt-8 space-y-4">
+                <button onclick="generateParagraph()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded-lg shadow-lg">Generate Final Paragraph</button>
+                <div class="p-5 bg-white border border-gray-300 rounded-lg min-h-[5rem]">
+                    <p id="compiled-paragraph" class="text-lg text-gray-800 italic">Paragraph appears here.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-highlight" class="tab-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4 border-b pb-2">Highlight the T.I.D.E. Analysis</h2>
+            <div class="toolbar no-print">
+                <button class="color-btn btn-green" onclick="setColor('green')">Topic</button>
+                <button class="color-btn btn-yellow" onclick="setColor('yellow')">Infomation</button>
+                <button class="color-btn btn-orange" onclick="setColor('orange')">Details</button>
+                <button class="color-btn btn-pink" onclick="setColor('pink')">Ending</button>
+                <button class="color-btn btn-eraser" onclick="setColor('eraser')">Erase</button>
+            </div>
+            <div id="response-text" class="text-xl leading-relaxed text-justify space-y-4"></div>
+        </div>
+
+        <div id="print-container" class="mt-8 no-print hidden">
+            <button onclick="window.print()" class="w-full bg-gray-800 text-white font-bold py-3 rounded-lg">Save/Print Work</button>
+        </div>
+    </div>
+
+    <script>
+        let currentColor = null;
+
+        function showStarters(id) {
+            const el = document.getElementById(id);
+            if (el) { el.classList.remove('tooltip-hidden'); el.classList.add('tooltip-visible'); }
+        }
+        function hideStarters(id) {
+            const el = document.getElementById(id);
+            if (el) { el.classList.remove('tooltip-visible'); el.classList.add('tooltip-hidden'); }
+        }
+        function setColor(color) {
+            currentColor = color;
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+            const btn = document.querySelector(`.btn-${color}`);
+            if(btn) btn.classList.add('active');
+        }
+        function highlight(el) {
+            if (!currentColor) return;
+            el.classList.remove('highlight-green', 'highlight-yellow', 'highlight-orange', 'highlight-pink');
+            if (currentColor !== 'eraser') el.classList.add(`highlight-${currentColor}`);
+        }
+
+        function toggleMode(isSimple) {
+            currentMode = isSimple ? 'SIMPLIFIED' : 'STANDARD';
+            initializeApp();
+        }
+
+        function generateParagraph() {
+            const area = document.getElementById('draft-writing-area');
+            const sections = area.querySelectorAll('[data-section-id]');
+            let final = [];
+            
+            sections.forEach(sec => {
+                const mode = sec.dataset.mode;
+                if (mode === 'drag' || mode === 'hybrid') {
+                    const container = sec.querySelector('.sentence-text');
+                    let content = "";
+                    container.childNodes.forEach(node => {
+                        if (node.nodeType === Node.TEXT_NODE) {
+                            content += node.textContent;
+                        } else if (node.nodeType === Node.ELEMENT_NODE) {
+                            if (node.classList.contains('drop-target')) {
+                                const dropped = node.querySelector('.dropped-word');
+                                content += dropped ? dropped.innerText : "____";
+                            } else if (node.classList.contains('token-input')) {
+                                content += node.value || "____";
+                            }
+                        }
+                    });
+                    final.push(content);
+                } else if (mode === 'write') {
+                    const prefix = sec.querySelector('.prefix')?.innerText || "";
+                    const userText = sec.querySelector('textarea').value;
+                    final.push(prefix + " " + userText);
+                }
+            });
+            
+            const p = document.getElementById('compiled-paragraph');
+            p.innerText = final.join(' ').replace(/\s+/g, ' ').trim();
+            p.classList.remove('italic');
+        }
+
+        function updateGistResult() {
+            const targets = ['who-1', 'what-1', 'where', 'joiner', 'who-2', 'what-2'];
+            const words = targets.map(id => {
+                const targetEl = document.getElementById(`gist-drop-${id}`);
+                const span = targetEl ? targetEl.querySelector('.dropped-word') : null;
+                return span ? span.innerText : null;
+            });
+            const res = document.getElementById('gist-result');
+            if (words.every(w => w)) {
+                res.innerText = words.join(' ') + ".";
+                res.classList.add('text-green-700', 'font-bold');
+            } else {
+                res.innerText = "Drag all components into the chart.";
+                res.classList.remove('text-green-700', 'font-bold');
+            }
+        }
+
+        function parseTokens(text, sectionId) {
+            let tokens = [];
+            let i = 0;
+            let processedHtml = text.replace(/\[\[(.*?)\]\]/g, (match, word) => {
+                const trimmedWord = word.trim();
+                if (trimmedWord === "") {
+                    return `<input type="text" class="token-input" placeholder="type...">`;
+                } else {
+                    const id = `drop-${sectionId}-${i++}`;
+                    tokens.push({ word: trimmedWord, id });
+                    return `<span id="${id}" data-correct-word="${trimmedWord}" class="drop-target"></span>`;
+                }
+            });
+            return { html: processedHtml, tokens };
+        }
+
+        function initializeApp() {
+            const config = TIDE_CONFIG[currentMode];
+            const shared = TIDE_CONFIG.SHARED;
+
+            document.getElementById('app-title-text').innerText = TIDE_CONFIG.APP_TITLE;
+            document.getElementById('main-title').innerText = TIDE_CONFIG.APP_TITLE;
+            
+            document.getElementById('source-title').innerText = config.SOURCE.TITLE;
+            document.getElementById('source-text-main').innerHTML = config.SOURCE.TEXT.join(' ');
+            document.getElementById('source-image-1').src = shared.IMAGES.IMAGE_1.URL;
+            document.getElementById('source-image-2').src = shared.IMAGES.IMAGE_2.URL;
+            document.getElementById('source-image-2-title').innerText = shared.IMAGES.IMAGE_2.TITLE;
+            document.getElementById('source-image-2-caption').innerText = shared.IMAGES.IMAGE_2.CAPTION;
+            document.getElementById('source-image-3').src = shared.IMAGES.IMAGE_3.URL;
+            document.getElementById('source-image-3-title').innerText = shared.IMAGES.IMAGE_3.TITLE;
+            document.getElementById('source-image-3-caption').innerText = shared.IMAGES.IMAGE_3.CAPTION;
+            
+            const cleanSource = config.SOURCE.TEXT.join(' ').replace(/<\/?[^>]+(>|$)/g, "");
+            document.querySelectorAll('.source-reference-box').forEach(el => el.innerText = cleanSource);
+            document.querySelectorAll('.draft-prompt-ref').forEach(el => el.innerText = shared.PROMPT.TEXT);
+            document.getElementById('assignment-prompt-text').innerText = shared.PROMPT.TEXT;
+
+            const vocabList = document.getElementById('vocabulary-list');
+            vocabList.innerHTML = "";
+            config.SOURCE.VOCABULARY.forEach(v => {
+                vocabList.innerHTML += `<div class="p-3 bg-white rounded-lg shadow-sm border-l-4 border-indigo-400 text-center">
+                    <h4 class="font-bold text-indigo-800">${v.word}</h4>
+                    <p class="text-xs text-gray-600 italic mb-2">${v.definition}</p>
+                    <img src="${v.image}" class="w-20 h-20 object-cover mx-auto rounded">
+                </div>`;
+            });
+
+            const gBank = document.getElementById('gist-word-bank');
+            gBank.innerHTML = "";
+            shared.GIST.COMPONENTS.forEach(c => {
+                const div = document.createElement('div');
+                div.id = `gist-c-${c.id}`;
+                div.draggable = true;
+                div.dataset.word = c.word;
+                div.className = "draggable bg-purple-500 text-white px-3 py-1 rounded-full text-sm";
+                div.innerText = c.word;
+                gBank.appendChild(div);
+
+                const target = document.getElementById(`gist-drop-${c.id}`);
+                if (target) {
+                    target.innerHTML = "";
+                    target.dataset.correctWord = c.word;
+                }
+            });
+            updateGistResult();
+
+            const pBank = document.getElementById('prompt-word-bank');
+            pBank.innerHTML = "";
+            shared.PROMPT.COMPONENTS.forEach((c, i) => {
+                const div = document.createElement('div');
+                div.id = `prompt-c-${i}`;
+                div.draggable = true;
+                div.dataset.word = c.word;
+                div.dataset.type = c.type;
+                div.className = "draggable bg-white text-orange-800 px-3 py-1 rounded-full text-sm font-bold";
+                div.innerText = c.word;
+                pBank.appendChild(div);
+            });
+            document.querySelectorAll('.prompt-drop-target-table').forEach(t => t.innerHTML = "");
+
+            const draftArea = document.getElementById('draft-writing-area');
+            const draftBank = document.getElementById('draft-word-bank');
+            draftArea.innerHTML = "";
+            draftBank.innerHTML = "";
+            const sections = config.DRAFT.SECTIONS;
+            let allDraftTokens = [];
+
+            Object.keys(sections).forEach(key => {
+                const secConfig = sections[key];
+                const sectionDiv = document.createElement('div');
+                sectionDiv.dataset.sectionId = key;
+                sectionDiv.dataset.mode = secConfig.MODE;
+                let bgClass = "bg-gray-50";
+                if(key.startsWith('T')) bgClass = "bg-green-50 border-green-200";
+                if(key.startsWith('I')) bgClass = "bg-yellow-50 border-yellow-200";
+                if(key.startsWith('D')) bgClass = "bg-orange-100 border-orange-300";
+                if(key.startsWith('E')) bgClass = "bg-pink-50 border-pink-200";
+                sectionDiv.className = `p-4 rounded-lg border ${bgClass}`;
+                let innerHTML = `<h3 class="text-xl font-semibold mb-2">${secConfig.TITLE}</h3>`;
+                if (secConfig.MODE === 'drag' || secConfig.MODE === 'hybrid') {
+                    const parsed = parseTokens(secConfig.TEXT, key);
+                    innerHTML += `<p class="sentence-text leading-relaxed text-gray-800 font-medium">${parsed.html}</p>`;
+                    allDraftTokens = allDraftTokens.concat(parsed.tokens);
+                } else if (secConfig.MODE === 'write') {
+                    innerHTML += `<p class="prefix text-gray-700 mb-2 font-medium">${secConfig.PREFIX || ""}</p><textarea rows="3" class="w-full p-2 border rounded-md" placeholder="${secConfig.PLACEHOLDER || ""}"></textarea>`;
+                }
+                sectionDiv.innerHTML = innerHTML;
+                draftArea.appendChild(sectionDiv);
+            });
+
+            allDraftTokens.forEach((token, idx) => {
+                if(!token.word) return;
+                const div = document.createElement('div');
+                div.id = `draft-token-${idx}`;
+                div.draggable = true;
+                div.dataset.word = token.word;
+                div.className = "draggable bg-blue-600 text-white px-4 py-2 rounded-lg font-bold shadow-sm";
+                div.innerText = token.word;
+                draftBank.appendChild(div);
+            });
+
+            const hRes = document.getElementById('response-text');
+            hRes.innerHTML = "";
+            shared.HIGHLIGHT.PARAGRAPH_SENTENCES.forEach(s => {
+                const span = document.createElement('span');
+                span.className = "sentence mr-1";
+                span.innerText = s;
+                span.onclick = () => highlight(span);
+                hRes.appendChild(span);
+            });
+
+            attachDragAndDrop();
+        }
+
+        function attachDragAndDrop() {
+            document.querySelectorAll('.drop-target').forEach(target => {
+                target.ondragover = (e) => { e.preventDefault(); target.classList.add('drag-over'); };
+                target.ondragleave = () => target.classList.remove('drag-over');
+                target.ondrop = (e) => {
+                    e.preventDefault();
+                    target.classList.remove('drag-over');
+                    if(target.children.length > 0) return;
+                    const id = e.dataTransfer.getData('id');
+                    const word = e.dataTransfer.getData('word');
+                    const type = e.dataTransfer.getData('type');
+                    if(target.dataset.type && target.dataset.type !== type) return;
+                    const span = document.createElement('span');
+                    span.className = "dropped-word";
+                    span.innerText = word;
+                    span.dataset.sourceId = id;
+                    if(target.classList.contains('prompt-drop-target-table')) { span.classList.add('bg-orange-700'); } else {
+                        const correct = target.dataset.correctWord;
+                        const isCorrect = !correct || word.toLowerCase() === correct.toLowerCase();
+                        span.classList.add(isCorrect ? 'bg-green-600' : 'bg-red-500');
+                    }
+                    target.appendChild(span);
+                    const original = document.getElementById(id);
+                    if(original) original.style.display = 'none';
+                    updateGistResult();
+                };
+                target.ondblclick = () => {
+                    const span = target.querySelector('.dropped-word');
+                    if(span) {
+                        const original = document.getElementById(span.dataset.sourceId);
+                        if(original) original.style.display = 'block';
+                        span.remove();
+                        updateGistResult();
+                    }
+                };
+            });
+        }
+
+        document.addEventListener('dragstart', (e) => {
+            if(e.target.classList.contains('draggable')) {
+                e.dataTransfer.setData('id', e.target.id);
+                e.dataTransfer.setData('word', e.target.dataset.word);
+                e.dataTransfer.setData('type', e.target.dataset.type || '');
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeApp();
+            const buttons = document.querySelectorAll('.tab-button');
+            const contents = document.querySelectorAll('.tab-content');
+            buttons.forEach(btn => btn.onclick = () => {
+                contents.forEach(c => c.classList.add('hidden'));
+                buttons.forEach(b => { b.className = "tab-button py-3 px-4 font-medium text-lg text-gray-500 hover:text-gray-700"; });
+                document.getElementById(btn.dataset.target).classList.remove('hidden');
+                btn.className = "tab-button py-3 px-4 font-medium text-lg text-white rounded-t-lg bg-indigo-600";
+                document.getElementById('print-container').classList.toggle('hidden', ['tab-source', 'tab-structure'].includes(btn.dataset.target));
+            });
+        });
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
